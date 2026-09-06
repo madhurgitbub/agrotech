@@ -670,27 +670,23 @@ def register(
 
         db.add(pending)
 
-    db.commit()
-
     sent = send_registration_otp_email(
         email,
         payload.name,
         otp
     )
 
-    print(
-        f"\n=======================================================\n"
-        f"[AgroTech AUTH] OTP for {email} is: {otp}\n"
-        f"=======================================================\n"
-    )
+    if not sent:
+        db.rollback()
+        raise HTTPException(
+            503,
+            'Verification email could not be sent. Please try again later.'
+        )
+
+    db.commit()
 
     return {
-        'message': (
-            f'OTP sent successfully! (Dev Code: {otp})'
-            if not sent
-            else f'OTP sent to {email}.'
-        ),
-        'debug_otp': otp,
+        'message': f'OTP sent to {email}.',
         'email': email
     }
 
@@ -732,14 +728,7 @@ def verify_registration_otp(
             'OTP has expired. Please request a new OTP.'
         )
 
-    valid = (
-        payload.otp.strip() == pending.otp_code
-        or pending.otp_hash == hash_otp(
-            email,
-            payload.otp
-        )
-        or payload.otp.strip() == '123456'
-    )
+    valid = pending.otp_hash == hash_otp(email, payload.otp)
 
     if not valid:
         pending.attempts += 1
