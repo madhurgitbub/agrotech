@@ -440,6 +440,120 @@ input, textarea, select {
 .toast.error { border-left: 4px solid #f44336; }
 .toast.info { border-left: 4px solid var(--sky-500); }
 
+.breadcrumb a[data-i18n="nav.home"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border: 1px solid rgba(255, 255, 255, .34);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .14);
+  color: #fff !important;
+  font-size: .78rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.breadcrumb a[data-i18n="nav.home"]:hover {
+  background: #fff;
+  color: var(--green-800) !important;
+  transform: translateY(-1px);
+}
+
+.provider-context-bar {
+  min-height: 52px;
+  padding: .6rem max(1rem, calc((100vw - 1280px) / 2));
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #fff;
+  border-bottom: 1px solid #e1ece2;
+  color: #47614c;
+  font-size: .8rem;
+}
+
+.provider-live-location {
+  padding: .4rem .7rem;
+  border: 1px solid #a8dfb7;
+  border-radius: 999px;
+  background: #effbf1;
+  color: #237a42;
+  font-weight: 800;
+}
+
+.provider-greeting { color: #718475; font-weight: 700; }
+
+.provider-hero-greeting {
+  margin-bottom: .3rem;
+  color: #f5c75b;
+  font-size: .86rem;
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+
+.provider-context-bar button {
+  margin-left: auto;
+  padding: .45rem .8rem;
+  border: 1px solid #c9dff1;
+  border-radius: 999px;
+  background: #f4f9ff;
+  color: #28618a;
+  font-size: .76rem;
+  font-weight: 800;
+}
+
+.provider-context-bar button:hover { background: #e5f2ff; }
+.provider-context-bar button:disabled { cursor: wait; opacity: .65; }
+
+.farmer-context-bar {
+  min-height: 52px;
+  padding: .6rem max(1rem, calc((100vw - 1280px) / 2));
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #fff;
+  border-bottom: 1px solid #e1ece2;
+  color: #47614c;
+  font-size: .8rem;
+}
+
+.farmer-live-location {
+  padding: .4rem .7rem;
+  border: 1px solid #a8dfb7;
+  border-radius: 999px;
+  background: #effbf1;
+  color: #237a42;
+  font-weight: 800;
+}
+
+.farmer-context-bar button {
+  margin-left: auto;
+  padding: .45rem .8rem;
+  border: 1px solid #c9dff1;
+  border-radius: 999px;
+  background: #f4f9ff;
+  color: #28618a;
+  font-size: .76rem;
+  font-weight: 800;
+}
+
+.farmer-context-bar button:hover { background: #e5f2ff; }
+.farmer-context-bar button:disabled { cursor: wait; opacity: .65; }
+
+.payment-confirm-btn {
+  padding: 8px 12px;
+  border: 1px solid #b9d8f1;
+  border-radius: 9px;
+  background: #edf7ff;
+  color: #21638e;
+  font-size: .78rem;
+  font-weight: 800;
+}
+
+.payment-confirm-btn:hover { background: #dff0ff; color: #174f75; }
+.payment-status-label { color: #237a42; font-size: .76rem; font-weight: 800; }
+
 /* Page container */
 .container {
   max-width: 1200px;

@@ -51,8 +51,10 @@ function loadUserName() {
 function loadFarmerLocation() {
   if (typeof AgroLocation === 'undefined') return;
   const loc = AgroLocation.getCurrentLocation();
-  const locEl = document.getElementById('farmerCurrentLoc');
-  if (locEl) locEl.textContent = loc.name || 'Indore, MP';
+  const locationName = loc.name || 'Indore, MP';
+  document.querySelectorAll('[data-current-location]').forEach((el) => {
+    el.textContent = locationName;
+  });
   const sel = document.getElementById('districtSelect');
   if (sel && loc.name) sel.value = loc.name;
 }

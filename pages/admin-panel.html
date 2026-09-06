@@ -19,7 +19,12 @@
     .main { padding: 25px 32px; max-width: 1400px; }
     .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
     .top h1 { margin: 0; font-size: 1.6rem; color: #0b3d14; }
+    .dashboard-analytics-label { display:flex; align-items:center; gap:8px; margin-top:5px; }
+    .dashboard-analytics-label span { color:#2f8c52; font-size:.65rem; letter-spacing:.12em; font-weight:800; }
+    .dashboard-analytics-label strong { color:#315338; font-size:.92rem; }
     .admin-user { background: white; padding: 8px 16px; border-radius: 12px; border: 1px solid #e3e8e4; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
+    #langToggleHolder .lang-toggle-btn { background:#e8f5e9 !important; border:1.5px solid #55a866 !important; color:#145a1c !important; box-shadow:0 3px 10px rgba(27,94,32,.12); }
+    #langToggleHolder .lang-toggle-btn:hover { background:#c8e6c9 !important; color:#0b3d14 !important; }
     
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
@@ -56,6 +61,93 @@
     .sub-filter-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
     .sub-tab { padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid #cbd5e1; background: white; color: #475569; }
     .sub-tab.active { background: #1b5e20; color: white; border-color: #1b5e20; }
+
+    .reports-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:18px; }
+    .reports-heading h2 { margin:3px 0 4px; color:#0b3d14; font-size:1.35rem; }
+    .reports-heading p, .report-muted { margin:0; color:#718276; font-size:.82rem; }
+    .reports-eyebrow { color:#2f8c52; font-size:.68rem; letter-spacing:.13em; font-weight:800; }
+    .report-refresh { border:1px solid #b7d9bf; border-radius:999px; background:#f0faf2; color:#216c38; padding:8px 13px; font-size:.78rem; font-weight:800; cursor:pointer; }
+    .report-refresh:hover { background:#dff3e3; }
+    .reports-dashboard-shell { padding: 2px 0 12px; }
+    .reports-dashboard-shell .report-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .reports-dashboard-shell .report-panel { background: linear-gradient(145deg, #ffffff 0%, #fbfefb 100%); }
+
+    /* Dark analytics workspace inspired by the supplied dashboard reference. */
+    .reports-dashboard-shell { margin: -8px -10px 0; padding: 16px; border-radius: 18px; background: #11151d; color: #eef4f1; box-shadow: 0 18px 40px rgba(7, 18, 11, .18); }
+    .reports-dashboard-shell .report-kpis { gap: 10px; }
+    .reports-dashboard-shell .report-kpi { min-height: 92px; padding: 14px; border: 1px solid #29313d; border-radius: 11px; background: #1a202a; box-shadow: none; }
+    .reports-dashboard-shell .report-kpi::after { width: 3px; background: #a86cff; }
+    .reports-dashboard-shell .report-kpi:nth-child(2)::after { background: #27d9a5; }
+    .reports-dashboard-shell .report-kpi:nth-child(3)::after { background: #ffca58; }
+    .reports-dashboard-shell .report-kpi:nth-child(4)::after { background: #4c9dff; }
+    .reports-dashboard-shell .report-kpi small { color: #8995a6; font-size: .68rem; }
+    .reports-dashboard-shell .report-kpi strong { color: #f4f7f5; font-size: 1.55rem; }
+    .reports-dashboard-shell .report-kpi span { color: #8493a4; font-size: .68rem; }
+    .reports-dashboard-shell .report-panels { gap: 10px; margin-bottom: 10px; }
+    .reports-dashboard-shell .report-panel { min-height: 190px; padding: 16px; border: 1px solid #29313d; border-radius: 11px; background: #1a202a; box-shadow: none; }
+    .reports-dashboard-shell .report-panel h2 { color: #f1f6f3; font-size: .92rem; }
+    .reports-dashboard-shell .report-health { background: #26352f; color: #63e6b0; font-size: .64rem; }
+    .reports-dashboard-shell .report-muted { color: #8693a5; }
+    .reports-dashboard-shell .report-bar-row { margin: 11px 0; }
+    .reports-dashboard-shell .report-bar-row > div:first-child { color: #a5b1bf; font-size: .73rem; }
+    .reports-dashboard-shell .report-bar-row strong { color: #f3f6f5; }
+    .reports-dashboard-shell .report-bar-track { height: 7px; background: #2a3340; }
+    .reports-dashboard-shell .report-bar-track i { box-shadow: 0 0 12px rgba(94, 221, 170, .25); }
+    .reports-dashboard-shell .report-health-grid div { border-color: #303946; background: #202733; }
+    .reports-dashboard-shell .report-health-grid strong { color: #f1c765; }
+    .reports-dashboard-shell .report-health-grid span { color: #8794a5; }
+    .report-chart-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; margin-bottom:10px; }
+    .report-chart-card { min-height:220px; padding:16px; border:1px solid #29313d; border-radius:11px; background:#1a202a; }
+    .report-chart-title { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+    .report-chart-title h2 { margin:0; color:#f1f6f3; font-size:.92rem; }
+    .report-chart-title span { color:#8493a4; font-size:.68rem; }
+    .report-column-chart { height:150px; display:flex; align-items:flex-end; justify-content:center; gap:14px; padding:10px 8px 0; border-bottom:1px solid #35404c; }
+    .report-column-item { height:100%; min-width:30px; display:flex; flex:1; max-width:70px; align-items:center; flex-direction:column; justify-content:flex-end; }
+    .report-column-value { min-height:16px; color:#eef4f1; font-size:.72rem; font-weight:800; }
+    .report-column-track { width:100%; height:112px; display:flex; align-items:flex-end; justify-content:center; margin-top:3px; background:linear-gradient(to top, rgba(255,255,255,.045) 1px, transparent 1px); background-size:100% 28px; }
+    .report-column-track i { width:65%; min-height:8px; display:block; border-radius:5px 5px 0 0; box-shadow:0 0 14px rgba(110, 220, 181, .18); }
+    .report-column-item span { width:100%; margin-top:7px; overflow:hidden; color:#95a2b1; font-size:.65rem; text-align:center; text-overflow:ellipsis; text-transform:capitalize; white-space:nowrap; }
+    .reports-dashboard-shell .broadcast-report-item { border-color: #493c27; border-left-color: #f1bd4d; background: #28251e; }
+    .reports-dashboard-shell .broadcast-report-item strong { color: #f1c765; }
+    .reports-dashboard-shell .broadcast-report-item span,
+    .reports-dashboard-shell .broadcast-report-item time { color: #a69a83; }
+    .reports-dashboard-shell .report-activity-table th { background: #202733; color: #9ca9b8; border-bottom-color: #343e4b; }
+    .reports-dashboard-shell .report-activity-table td { color: #d4ddd8; border-bottom-color: #2a3340; }
+    .reports-dashboard-shell .report-activity-table tr:hover { background: #222b36; }
+    .reports-dashboard-shell .pill-active { background: #1d4636; color: #63e6b0; }
+    .reports-dashboard-shell .pill-pending { background: #4a3b20; color: #f1c765; }
+    .reports-dashboard-shell .pill-info { background: #1d3852; color: #78b9ff; }
+    .report-kpis { margin-bottom:18px; }
+    .report-kpi { position:relative; overflow:hidden; }
+    .report-kpi::after { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:#2f8c52; }
+    .report-kpi span { display:block; margin-top:6px; color:#6c8872; font-size:.76rem; }
+    .report-panels { align-items:stretch; }
+    .report-panel { min-height:210px; }
+    .report-panel h2 { font-size:1.05rem; }
+    .report-health { padding:4px 8px; border-radius:999px; background:#e7f6ea; color:#24743b; font-size:.7rem; font-weight:800; white-space:nowrap; }
+    .report-bar-row { margin:13px 0; }
+    .report-bar-row > div:first-child { display:flex; justify-content:space-between; margin-bottom:5px; color:#536959; font-size:.8rem; text-transform:capitalize; }
+    .report-bar-row strong { color:#173a20; }
+    .report-bar-track { height:8px; overflow:hidden; border-radius:999px; background:#edf2ee; }
+    .report-bar-track i { display:block; height:100%; border-radius:inherit; }
+    .report-health-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .report-health-grid div { padding:12px; border:1px solid #e2ebe3; border-radius:11px; background:#f8fbf8; }
+    .report-health-grid strong { display:block; color:#176334; font-size:1.35rem; }
+    .report-health-grid span { color:#718276; font-size:.72rem; }
+    .broadcast-report-list { display:grid; gap:9px; }
+    .broadcast-report-item { display:flex; justify-content:space-between; gap:12px; padding:10px 11px; border:1px solid #f0dfb7; border-left:3px solid #c8871a; border-radius:10px; background:#fffaf0; }
+    .broadcast-report-item strong { display:block; color:#79500f; font-size:.8rem; }
+    .broadcast-report-item span { display:block; margin-top:3px; color:#7c786c; font-size:.75rem; line-height:1.35; }
+    .broadcast-report-item time { color:#9a8a63; font-size:.68rem; white-space:nowrap; }
+    .report-activity-table td { white-space:nowrap; }
+    .provider-listings-trigger { background:#e8f5e9; color:#1b5e20; border:1px solid #b7d9bf; }
+    .provider-listings-trigger:hover { background:#c8e6c9; }
+    .provider-listings-panel { margin-top:16px; border-left:4px solid #2f8c52; }
+    .service-code, .service-code-block, .provider-service-code { color:#2574a8; font-family:'Sora',sans-serif; font-size:.7rem; letter-spacing:.03em; }
+    .service-code-block { display:block; margin-top:3px; }
+    .complaint-respond { background:#e0f2fe; color:#075985; }
+    .complaint-respond:hover { background:#bae6fd; }
+    @media(max-width:700px) { .reports-heading { align-items:flex-start; flex-direction:column; } .report-activity-table { min-width:720px; } .reports-dashboard-shell { margin-inline:-4px; padding:10px; } .reports-dashboard-shell .report-kpis { grid-template-columns:repeat(2, minmax(0, 1fr)); } .report-chart-grid { grid-template-columns:1fr; } }
 
     @media(max-width:950px) {
       .admin-layout { grid-template-columns: 1fr; }
@@ -94,7 +186,11 @@
   <main class="main">
     <div class="top">
       <div>
-        <h1 id="title" data-i18n="admin.portal_title">Admin Dashboard</h1>
+        <h1 id="title">Dashboard</h1>
+        <div class="dashboard-analytics-label">
+          <span>LIVE PLATFORM PULSE</span>
+          <strong>Reports &amp; Analytics</strong>
+        </div>
         <p style="color:#64748b;margin:4px 0" data-i18n="admin.portal_subtitle">Complete overview of Farmers, Providers, Services, and Bookings</p>
       </div>
       <div style="display:flex;align-items:center;gap:10px">
@@ -145,7 +241,7 @@ async function showSection(sec, btn) {
   if (btn) btn.classList.add('active');
 
   const titles = {
-    dashboard: AgroI18n.get('admin.portal_title', 'Admin Dashboard'),
+    dashboard: 'Dashboard',
     farmers: AgroI18n.get('nav.admin_farmers', 'Farmer Management'),
     providers: AgroI18n.get('nav.admin_providers', 'Provider Management'),
     services: AgroI18n.get('nav.admin_services', 'Services & Listings'),
@@ -177,65 +273,8 @@ async function showSection(sec, btn) {
 
 // 1. Dashboard
 async function dashboardView() {
-  const d = await apiRequest('/admin/dashboard');
   return `
-    <div class="grid-4">
-      <div class="stat">
-        <small data-i18n="admin.stat_total_farmers">Total Farmers</small>
-        <strong>${d.total_farmers || d.users || 0}</strong>
-        <span style="font-size:12px;color:#16a34a">Active: ${d.active_farmers || d.total_farmers || 0}</span>
-      </div>
-      <div class="stat">
-        <small data-i18n="admin.stat_total_providers">Total Providers</small>
-        <strong>${d.total_providers || 0}</strong>
-        <span style="font-size:12px;color:#0284c7">Active: ${d.active_providers || d.total_providers || 0}</span>
-      </div>
-      <div class="stat">
-        <small data-i18n="admin.stat_total_services">Total Services</small>
-        <strong>${d.total_services || d.services || 0}</strong>
-        <span style="font-size:12px;color:#16a34a">Active: ${d.active_services || d.total_services || 0}</span>
-      </div>
-      <div class="stat">
-        <small data-i18n="admin.stat_revenue">Transaction Volume</small>
-        <strong>₹${Number(d.total_volume || d.revenue || 0).toLocaleString('en-IN')}</strong>
-        <span style="font-size:12px;color:#b45309">Requests: ${d.total_requests || d.orders || 0}</span>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="panel">
-        <div class="panel-top">
-          <h2>🌾 Farmers vs Providers</h2>
-          <span class="pill pill-active">Healthy Platform Balance</span>
-        </div>
-        <div style="background:#f8fafc;padding:16px;border-radius:12px">
-          <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px">
-            <span>Farmers (${d.total_farmers || 0})</span>
-            <span>Providers (${d.total_providers || 0})</span>
-          </div>
-          <div style="height:12px;border-radius:6px;background:#0284c7;overflow:hidden;display:flex">
-            <div style="background:#16a34a;width:${((d.total_farmers || 1)/((d.total_farmers||1)+(d.total_providers||1)))*100}%"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-top">
-          <h2>📦 Service Request Pipeline</h2>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-          <div style="background:#fff8e1;padding:14px;border-radius:10px;text-align:center">
-            <div style="font-size:24px;font-weight:800;color:#b45309">${d.pending_requests || d.pending_orders || 0}</div>
-            <div style="font-size:12px;color:#92400e">Pending Requests</div>
-          </div>
-          <div style="background:#e8f5e9;padding:14px;border-radius:10px;text-align:center">
-            <div style="font-size:24px;font-weight:800;color:#15803d">${d.completed_requests || 0}</div>
-            <div style="font-size:12px;color:#166534">Completed Requests</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
+  ` + await liveAnalyticsView();
 }
 
 // 2. Farmers Section
@@ -328,7 +367,7 @@ async function providersView() {
               <td>${p.email}</td>
               <td>${p.phone}</td>
               <td>${p.location || '—'}</td>
-              <td><span class="pill pill-active">${p.services_count || 0} listings</span></td>
+              <td><button class="mini provider-listings-trigger" onclick="showProviderListings('${p.id}', '${String(p.name || 'Provider').replace(/'/g, "\\'")}')">${p.services_count || 0} listings</button></td>
               <td><span class="pill pill-${p.status}">${p.status}</span></td>
               <td class="actions">
                 ${p.status === 'active'
@@ -341,7 +380,27 @@ async function providersView() {
         </table>
       </div>
     </div>
+    <div id="providerListingsPanel"></div>
   `;
+}
+
+async function showProviderListings(providerId, providerName) {
+  const panel = document.getElementById('providerListingsPanel');
+  if (!panel) return;
+  panel.innerHTML = '<div class="panel">Loading provider listings...</div>';
+  try {
+    const data = await apiRequest('/admin/services');
+    const listings = (data.services || []).filter(service => service.posted_by === providerId);
+    panel.innerHTML = `
+      <div class="panel provider-listings-panel">
+        <div class="panel-top"><h2>🚜 ${providerName} — Service Listings (${listings.length})</h2><button class="mini reject" onclick="document.getElementById('providerListingsPanel').innerHTML=''">Close</button></div>
+        <div class="table-wrap"><table class="table"><tr><th>Service ID</th><th>Service Name</th><th>Category</th><th>Rate</th><th>Location</th><th>Status</th></tr>
+        ${listings.length ? listings.map(service => `<tr><td><b class="service-code">${service.service_code || `SRV-${String(service.id).padStart(6, '0')}`}</b></td><td>${service.name}</td><td>${getCategoryIcon(service.category)} ${service.category}</td><td>${formatPrice(service.price)} / ${service.unit}</td><td>${service.location || '—'}</td><td><span class="pill ${service.available ? 'pill-active' : 'pill-blocked'}">${service.available ? 'Available' : 'Paused'}</span></td></tr>`).join('') : '<tr><td colspan="6" class="report-muted">No listings found for this provider.</td></tr>'}
+        </table></div>
+      </div>`;
+  } catch (error) {
+    panel.innerHTML = `<div class="panel"><p style="color:#b91c1c">Unable to load provider listings: ${error.message}</p></div>`;
+  }
 }
 
 function filterProviderTable(status, btn) {
@@ -377,7 +436,7 @@ async function servicesView() {
           </tr>
           ${cache.services.map(s => `
             <tr>
-              <td><b>${s.name}</b></td>
+              <td><b>${s.name}</b><small class="service-code-block">${s.service_code || `SRV-${String(s.id).padStart(6, '0')}`}</small></td>
               <td><span class="pill pill-active">${getCategoryIcon(s.category)} ${s.category}</span></td>
               <td>${s.provider?.name || s.users?.name || 'Verified Partner'}</td>
               <td><b>${formatPrice(s.price)}</b> / ${s.unit}</td>
@@ -495,30 +554,112 @@ async function sendBroadcast() {
 }
 
 // 7. Reports & Analytics
-async function reportsView() {
-  const d = await apiRequest('/admin/dashboard');
-  return `
-    <div class="grid-4">
-      <div class="stat"><small>Farmers</small><strong>${d.total_farmers || d.users || 0}</strong></div>
-      <div class="stat"><small>Providers</small><strong>${d.total_providers || 0}</strong></div>
-      <div class="stat"><small>Services</small><strong>${d.total_services || d.services || 0}</strong></div>
-      <div class="stat"><small>Total Volume</small><strong>₹${Number(d.total_volume || d.revenue || 0).toLocaleString('en-IN')}</strong></div>
+async function liveAnalyticsView() {
+  const analyticsRequest = (path) => apiRequest(path, { timeoutMs: 30000 });
+  const results = await Promise.allSettled([
+    analyticsRequest('/admin/dashboard'),
+    analyticsRequest('/admin/farmers'),
+    analyticsRequest('/admin/providers'),
+    analyticsRequest('/admin/services'),
+    analyticsRequest('/admin/requests'),
+    analyticsRequest('/admin/complaints'),
+    analyticsRequest('/alerts')
+  ]);
+
+  const valueOr = (index, fallback = {}) => results[index].status === 'fulfilled' ? results[index].value : fallback;
+  const d = valueOr(0);
+  const farmersData = valueOr(1);
+  const providersData = valueOr(2);
+  const servicesData = valueOr(3);
+  const requestsData = valueOr(4);
+  const complaintsData = valueOr(5);
+  const alertsData = valueOr(6);
+
+  const farmers = farmersData.farmers || [];
+  const providers = providersData.providers || [];
+  const services = servicesData.services || [];
+  const requests = requestsData.requests || [];
+  const complaints = complaintsData.complaints || [];
+  const alertRows = Array.isArray(alertsData) ? alertsData : (alertsData.alerts || []);
+  const broadcasts = alertRows.filter(item => item.audience === 'all' || item.audience === 'admin').slice(0, 4);
+  const countBy = (items, key) => items.reduce((result, item) => {
+    const value = item[key] || 'unknown';
+    result[value] = (result[value] || 0) + 1;
+    return result;
+  }, {});
+  const statusCounts = countBy(requests, 'status');
+  const paymentCounts = countBy(requests, 'payment_status');
+  const categoryCounts = countBy(services, 'category');
+  const maxValue = (values) => Math.max(1, ...Object.values(values));
+  const verticalChart = (values, colors) => {
+    const entries = Object.entries(values);
+    const peak = maxValue(values);
+    return entries.length ? entries.map(([label, value], index) => `
+      <div class="report-column-item">
+        <div class="report-column-value">${value}</div>
+        <div class="report-column-track"><i style="height:${Math.max(8, (value / peak) * 100)}%;background:${colors[index % colors.length]}"></i></div>
+        <span>${label}</span>
+      </div>
+    `).join('') : '<p class="report-muted">No data available yet.</p>';
+  };
+  const barRows = (values, color) => Object.entries(values).sort((a, b) => b[1] - a[1]).map(([label, value]) => `
+    <div class="report-bar-row">
+      <div><span>${label}</span><strong>${value}</strong></div>
+      <div class="report-bar-track"><i style="width:${(value / maxValue(values)) * 100}%;background:${color}"></i></div>
     </div>
-    <div class="panel">
-      <h2>📈 Platform Performance Insights</h2>
-      <p style="color:#64748b;margin-bottom:16px">Live metrics processed through role-based architecture and verified endpoints.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
-        <div style="padding:16px;background:#f0fdf4;border-radius:12px;border:1px solid #bbf7d0">
-          <b style="color:#166534">🔒 Role Protection</b>
-          <p style="font-size:13px;color:#15803d;margin-top:4px">Strict backend validation for Farmer, Provider, and Admin permissions.</p>
-        </div>
-        <div style="padding:16px;background:#f0f9ff;border-radius:12px;border:1px solid #bae6fd">
-          <b style="color:#0369a1">🌐 Bilingual Engine</b>
-          <p style="font-size:13px;color:#0284c7;margin-top:4px">Full English and Hindi (हिंदी) real-time translations.</p>
+  `).join('') || '<p class="report-muted">No data available yet.</p>';
+  const totalRevenue = requests.reduce((sum, item) => sum + Number(item.price || 0), 0);
+  const resolvedComplaints = complaints.filter(item => item.status === 'resolved').length;
+  const activeRate = requests.length ? Math.round(((statusCounts.accepted || 0) + (statusCounts.confirmed || 0) + (statusCounts.completed || 0)) / requests.length * 100) : 0;
+  const recentRequests = requests.slice(0, 7);
+
+  return `
+    <div class="grid-4 report-kpis">
+      <div class="stat report-kpi"><small>Registered Farmers</small><strong>${farmers.length || d.total_farmers || 0}</strong><span>🟢 ${farmers.filter(x => x.status === 'active').length} active</span></div>
+      <div class="stat report-kpi"><small>Verified Providers</small><strong>${providers.length || d.total_providers || 0}</strong><span>🟢 ${providers.filter(x => x.status === 'active').length} active</span></div>
+      <div class="stat report-kpi"><small>Listed Services</small><strong>${services.length || d.total_services || 0}</strong><span>🟢 ${services.filter(x => x.available).length} available</span></div>
+      <div class="stat report-kpi"><small>Transaction Volume</small><strong>₹${totalRevenue.toLocaleString('en-IN')}</strong><span>📦 ${requests.length} total requests</span></div>
+    </div>
+
+    <div class="report-chart-grid">
+      <div class="report-chart-card"><div class="report-chart-title"><h2>👥 User Network</h2><span>Live users</span></div><div class="report-column-chart">${verticalChart({ Farmers: farmers.length, Providers: providers.length }, ['#a86cff', '#27d9a5'])}</div></div>
+      <div class="report-chart-card"><div class="report-chart-title"><h2>📦 Request Status</h2><span>${requests.length} requests</span></div><div class="report-column-chart">${verticalChart(statusCounts, ['#4c9dff', '#27d9a5', '#ffca58', '#ef7185', '#a86cff'])}</div></div>
+      <div class="report-chart-card"><div class="report-chart-title"><h2>🌾 Service Categories</h2><span>${services.length} listings</span></div><div class="report-column-chart">${verticalChart(categoryCounts, ['#ffca58', '#ff8b6b', '#27d9a5', '#a86cff', '#4c9dff'])}</div></div>
+    </div>
+
+    <div class="grid-2 report-panels">
+      <div class="panel report-panel"><div class="panel-top"><h2>📦 Request Pipeline</h2><span class="report-health">${activeRate}% active flow</span></div>${barRows(statusCounts, '#2f8c52')}</div>
+      <div class="panel report-panel broadcast-report-panel"><div class="panel-top"><h2>📣 Broadcast Information</h2><span class="report-health">${broadcasts.length} recent</span></div>
+        <div class="broadcast-report-list">
+          ${broadcasts.length ? broadcasts.map(item => `<article class="broadcast-report-item"><div><strong>${item.title || 'Platform Announcement'}</strong><span>${item.message || ''}</span></div><time>${formatDate(item.created_at)}</time></article>`).join('') : '<p class="report-muted">No broadcast announcements yet.</p>'}
         </div>
       </div>
     </div>
+
+    <div class="grid-2 report-panels">
+      <div class="panel report-panel"><div class="panel-top"><h2>🌾 Service Category Mix</h2><span class="report-muted">${services.length} listings</span></div>${barRows(categoryCounts, '#d18a22')}</div>
+      <div class="panel report-panel"><div class="panel-top"><h2>🛡️ Operations Health</h2><span class="report-health">Live</span></div>
+        <div class="report-health-grid">
+          <div><strong>${d.pending_requests || statusCounts.pending || 0}</strong><span>Pending requests</span></div>
+          <div><strong>${statusCounts.completed || d.completed_requests || 0}</strong><span>Completed jobs</span></div>
+          <div><strong>${complaints.length - resolvedComplaints}</strong><span>Open complaints</span></div>
+          <div><strong>${resolvedComplaints}</strong><span>Resolved complaints</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel report-panel">
+      <div class="panel-top"><div><h2>🕒 Recent Service Activity</h2><p class="report-muted">Latest requests received by the platform</p></div><span class="report-health">Auto-synced</span></div>
+      <div class="table-wrap"><table class="table report-activity-table"><tr><th>Request</th><th>Service</th><th>Farmer</th><th>Status</th><th>Value</th><th>Created</th></tr>
+        ${recentRequests.length ? recentRequests.map(item => `<tr><td><b>#${item.request_id || item.id}</b></td><td>${item.service_name || 'Service'}</td><td>${item.farmer?.name || item.farmer_name || 'Farmer'}</td><td><span class="pill pill-${item.status === 'completed' ? 'active' : item.status === 'pending' ? 'pending' : 'info'}">${item.status || 'unknown'}</span></td><td>₹${Number(item.price || 0).toLocaleString('en-IN')}</td><td>${formatDate(item.created_at)}</td></tr>`).join('') : '<tr><td colspan="6" class="report-muted">No service activity yet.</td></tr>'}
+      </table></div>
+    </div>
   `;
+}
+
+// 7. Reports & Analytics
+async function reportsView() {
+  return `<div class="reports-dashboard-shell">${await liveAnalyticsView()}</div>`;
 }
 
 // 8. Complaints
@@ -547,7 +688,8 @@ async function complaintsView() {
               <td><span class="pill pill-pending">${c.priority}</span></td>
               <td><span class="pill pill-${c.status === 'resolved' ? 'active' : 'pending'}">${c.status}</span></td>
               <td>
-                ${c.status !== 'resolved' ? `<button class="mini approve" onclick="resolveComplaint(${c.id})">Resolve</button>` : 'Resolved'}
+                <button class="mini complaint-respond" onclick="respondToComplaint(${c.id})">Respond</button>
+                ${c.status !== 'resolved' ? `<button class="mini approve" onclick="resolveComplaint(${c.id})">Resolve</button>` : '<span class="pill pill-active">Resolved</span>'}
               </td>
             </tr>
           `).join('')}
@@ -555,6 +697,21 @@ async function complaintsView() {
       </div>
     </div>
   `;
+}
+
+async function respondToComplaint(id) {
+  const response = window.prompt('Write a response for this user:');
+  if (!response || !response.trim()) return;
+  try {
+    await apiRequest(`/admin/complaints/${id}/respond`, {
+      method: 'POST',
+      body: JSON.stringify({ response: response.trim() })
+    });
+    showToast('Response sent to the user ✅', 'success');
+    await showSection('complaints');
+  } catch (error) {
+    showToast(error.message, 'error');
+  }
 }
 
 async function resolveComplaint(id) {

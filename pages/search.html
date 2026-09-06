@@ -75,6 +75,11 @@
 
   <nav class="navbar" id="navbar"></nav>
 
+  <div class="farmer-context-bar">
+    <span class="farmer-live-location">📍 LIVE LOCATION: <strong data-farmer-location>Indore, MP</strong></span>
+    <button type="button" onclick="refreshFarmerLocation()">🔄 Refresh GPS</button>
+  </div>
+
   <!-- Hero Header for Search -->
   <div class="search-hero-banner">
     <div class="search-hero-inner">
@@ -279,6 +284,7 @@
     document.addEventListener('DOMContentLoaded', async () => {
       if (!requireRole('farmer')) return;
       renderNavbar('search');
+      initFarmerContextBar();
       loadFarmerLocation();
 
       const params = new URLSearchParams(window.location.search);

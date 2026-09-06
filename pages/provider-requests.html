@@ -189,6 +189,7 @@
         const isPending = r.status === 'pending';
         const isAccepted = r.status === 'accepted' || r.status === 'confirmed';
         const isCompleted = r.status === 'completed';
+        const isPaymentPending = !['paid', 'success', 'completed'].includes((r.payment_status || 'pending').toLowerCase());
 
         return `
           <div class="req-card animate-fade-up">
@@ -261,6 +262,12 @@
                     ✨ ${isHi ? 'कार्य सफलतापूर्वक संपन्न' : 'Service Completed & Verified'}
                   </span>
                 ` : ''}
+
+                ${isPaymentPending && !['rejected', 'cancelled'].includes(r.status) ? `
+                  <button class="payment-confirm-btn" onclick="confirmPayment('${r.request_id || r.id}')">
+                    💳 ${isHi ? 'भुगतान की पुष्टि करें' : 'Confirm Payment'}
+                  </button>
+                ` : ''}
               </div>
             </div>
           </div>
@@ -279,6 +286,17 @@
         await loadRequests();
       } catch (err) {
         showToast(err.message, 'error');
+      }
+    }
+
+    async function confirmPayment(id) {
+      if (!window.confirm('Confirm that this service payment has been received?')) return;
+      try {
+        await apiUpdatePaymentStatus(id, 'paid');
+        showToast('Payment confirmed. Farmer notified ✅', 'success');
+        await loadRequests();
+      } catch (error) {
+        showToast(error.message, 'error');
       }
     }
   </script>

@@ -76,11 +76,17 @@
   <!-- Provider Navbar -->
   <nav class="navbar" id="navbar"></nav>
 
+  <div class="provider-context-bar">
+    <span class="provider-live-location">📍 LIVE LOCATION: <strong data-provider-location>Indore, MP</strong></span>
+    <button type="button" onclick="refreshProviderLocation()">🔄 Refresh GPS</button>
+  </div>
+
   <!-- Provider Hero Banner -->
   <section class="provider-hero">
     <div class="provider-inner">
       <div class="top-row">
         <div>
+          <div class="provider-hero-greeting" data-provider-greeting>Good morning, Provider</div>
           <div style="color:#a7f3d0;font-weight:700;font-size:0.95rem;margin-bottom:4px" id="greeting">
             Welcome back 👋
           </div>
@@ -219,6 +225,7 @@
     document.addEventListener('DOMContentLoaded', async () => {
       if (!requireRole(['provider', 'seller'])) return;
       renderNavbar('dashboard');
+      initProviderContextBar();
       loadProviderName();
 
       await Promise.all([

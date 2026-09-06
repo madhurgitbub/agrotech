@@ -1433,15 +1433,36 @@
   <!-- Navbar (Role-Guarded for Farmer) -->
   <nav class="navbar" id="navbar"></nav>
 
+  <div class="admin-broadcast" role="status">
+    <div class="admin-broadcast-inner">
+      <span class="admin-broadcast-label"><span class="broadcast-dot"></span> 📢 ADMIN BROADCAST</span>
+      <div class="broadcast-ticker" aria-label="Admin broadcast message">
+        <strong>🌾 Welcome to AgroTECH</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-location-bar">
+    <div class="dashboard-location-inner">
+      <span class="live-location-pill"><span class="live-location-dot"></span> 📍 LIVE LOCATION:</span>
+      <strong id="dashboardLocationLabel" data-current-location>Indore, MP</strong>
+      <div class="dashboard-location-actions">
+        <button type="button" onclick="triggerGPSDetect()">🔄 Refresh Live GPS</button>
+        <a href="https://www.google.com/maps" target="_blank" rel="noopener">🗺️ Google Maps</a>
+      </div>
+    </div>
+  </div>
+
   <!-- Farmer Hero Banner (Hero Page Theme) -->
   <section class="farmer-dash-header">
     <div class="farmer-dash-inner">
+      <div class="hero-portal-badge">🌱 Agrotech • Smart Kisan Krishi Portal <span>(कृषक सशक्तिकरण मंच)</span></div>
       <div class="hero-top-row">
         <div>
           <div class="hero-greeting" id="greeting">Good morning! 🌤</div>
           <h1 class="hero-title">
-            <span data-i18n="farmer.what_needed">What do you need</span> <span id="userName"
-              style="color:#69f0ae">today</span>?
+            <span style="color:#69f0ae">Agrotech</span> · <span data-i18n="farmer.what_needed">What do you need</span> <span id="userName"
+              style="color:#ffffff">today</span>?
           </h1>
           <p class="hero-subtitle" data-i18n="landing.hero_desc">
             On-demand tractor ploughing, precision harvesting, drone spraying & verified farm services.
@@ -1482,7 +1503,7 @@
       <div class="location-bar-wrap">
         <div style="color:white;font-size:0.86rem;display:flex;align-items:center;gap:6px">
           <span data-i18n="location.showing_near">Showing equipment & services near:</span>
-          <b id="farmerCurrentLoc" style="color:#fde047;font-size:0.92rem">Indore, MP</b>
+          <b id="farmerCurrentLoc" data-current-location style="color:#fde047;font-size:0.92rem">Indore, MP</b>
         </div>
         <button type="button" class="location-chip-btn" onclick="openLocationPickerModal()">
           <span>📍</span> <span data-i18n="location.change_location">Change Location</span> ▾
@@ -1570,6 +1591,8 @@
 
             <div>
 
+            <span class="weather-kicker">FIELD CONDITIONS</span>
+
                 <h2>Live Weather Information</h2>
 
                 <p>
@@ -1585,11 +1608,23 @@
 
         <div class="weather-search">
 
+          <label for="weatherCity">Check a farming location</label>
+
             <input
                 type="text"
                 id="weatherCity"
                 placeholder="Enter city name (e.g. Indore)"
             >
+
+            <button
+              type="button"
+              class="weather-live-location-btn"
+                id="weatherLiveLocationBtn"
+              onclick="useLiveWeatherLocation()"
+              title="Use your current GPS location"
+            >
+              📍 Use Live Location
+            </button>
 
             <button
                 type="button"
@@ -1814,15 +1849,22 @@
 
     <!-- AI Farmer Assistant -->
     <div class="ai-info-card">
-      <div class="ai-icon-large">🤖🌾</div>
+      <div class="ai-icon-large robot-avatar" aria-hidden="true">🤖</div>
 
-      <div>
+      <div class="ai-info-content">
+        <span class="ai-kicker">SMART FARMING DESK</span>
         <h2>AgroTECH AI Assistant</h2>
 
         <p>
           Ask questions about crops, farming, weather,
           fertilizers, irrigation and agricultural equipment.
         </p>
+
+        <div class="ai-capabilities" aria-label="AI capabilities">
+          <span>🌱 Crop advice</span>
+          <span>💧 Irrigation</span>
+          <span>🌤️ Weather help</span>
+        </div>
 
         <button class="open-ai-btn" onclick="toggleChatbot()">
           💬 Ask AI Assistant
@@ -2009,7 +2051,7 @@
         <div class="chatbot-title">
 
           <div class="chatbot-avatar">
-            🌾🤖
+            🤖
           </div>
 
           <div>

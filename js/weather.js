@@ -279,6 +279,34 @@ async function loadWeather() {
 
 }
 
+async function useLiveWeatherLocation() {
+    const cityInput = document.getElementById("weatherCity");
+    const button = document.getElementById("weatherLiveLocationBtn");
+    if (!cityInput || typeof AgroLocation === "undefined") return;
+
+    const originalText = button ? button.innerHTML : "";
+    if (button) {
+        button.disabled = true;
+        button.innerHTML = "📍 Detecting location...";
+    }
+
+    try {
+        const location = await AgroLocation.detectGPS();
+        const city = (location.name || "").replace(/^📍\s*/, "");
+        cityInput.value = city;
+        await loadWeather();
+    } catch (error) {
+        if (typeof showToast === "function") {
+            showToast("Please allow location access to load local weather.", "warning");
+        }
+    } finally {
+        if (button) {
+            button.disabled = false;
+            button.innerHTML = originalText;
+        }
+    }
+}
+
 
 function getWeatherIcon(code) {
 

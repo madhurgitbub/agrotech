@@ -79,7 +79,7 @@
       
       <div class="form-group">
         <label class="form-label" data-i18n="auth.username_label">Admin Email / Username</label>
-        <input id="email" class="form-input" placeholder="admin@agrotech.com" autocomplete="username">
+        <input id="email" class="form-input" placeholder="Enter admin email or username" autocomplete="username">
       </div>
       <div class="form-group">
         <label class="form-label" data-i18n="auth.password_label">Password</label>
@@ -90,13 +90,8 @@
         <span data-i18n="auth.login_btn">Login as Admin →</span>
       </button>
 
-      <div style="margin-top:14px;padding:10px 12px;background:#f0fdf4;border:1px dashed #86efac;border-radius:10px;font-size:0.8rem;color:#166534">
-        <strong>💡 Quick Admin Test:</strong><br>
-        Email: <code style="cursor:pointer;text-decoration:underline" onclick="fillAdmin('admin@agrotech.com','admin123')" title="Click to fill">admin@agrotech.com</code> | Pass: <code>admin123</code>
-      </div>
-
       <div class="links">
-        <a href="admin-register.html">Register as Admin</a> · <a href="../index.html">Back to Home</a>
+        <a href="../index.html">Back to Home</a>
       </div>
     </div>
   </div>
@@ -112,12 +107,6 @@
         holder.innerHTML = AgroI18n.renderLanguageToggle();
       }
     });
-
-    function fillAdmin(e, p) {
-      document.getElementById('email').value = e;
-      document.getElementById('password').value = p;
-      showToast('Admin credentials filled!', 'info');
-    }
 
     async function loginAdmin() {
       const e = document.getElementById('email').value.trim();

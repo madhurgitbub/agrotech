@@ -281,8 +281,20 @@ const AgroLocation = {
         (pos) => {
           const lat = pos.coords.latitude;
           const lon = pos.coords.longitude;
-          const loc = this.setCurrentLocation('📍 Live GPS Location', lat, lon, true);
-          resolve(loc);
+          const coordinateLabel = `Live GPS (${lat.toFixed(5)}, ${lon.toFixed(5)})`;
+
+          fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=10&addressdetails=1`, {
+            headers: { 'Accept-Language': 'en' }
+          })
+            .then((response) => response.ok ? response.json() : null)
+            .then((place) => {
+              const address = place?.address || {};
+              const city = address.city || address.town || address.village || address.municipality || address.county;
+              const region = address.state || '';
+              const label = city ? `${city}${region ? `, ${region}` : ''}` : coordinateLabel;
+              resolve(this.setCurrentLocation(`📍 ${label}`, lat, lon, true));
+            })
+            .catch(() => resolve(this.setCurrentLocation(`📍 ${coordinateLabel}`, lat, lon, true)));
         },
         (err) => {
           reject(err);
@@ -511,6 +523,94 @@ function handleLogout() {
 function toggleMobileMenu() {
   const links = document.querySelector('.navbar-links');
   if (links) links.classList.toggle('open');
+}
+
+function goToProviderDashboard(event) {
+  event?.preventDefault();
+  window.location.assign('provider-dashboard.html');
+}
+
+function goToFarmerDashboard(event) {
+  event?.preventDefault();
+  window.location.assign('home.html');
+}
+
+function updateProviderContextBar() {
+  const location = typeof AgroLocation !== 'undefined'
+    ? AgroLocation.getCurrentLocation()
+    : { name: 'Indore, MP' };
+  const user = typeof AgroData !== 'undefined' ? AgroData.getUser() : { name: 'Provider' };
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const firstName = (user.name || 'Provider').split(' ')[0];
+
+  document.querySelectorAll('[data-provider-location]').forEach((el) => {
+    el.textContent = location.name || 'Indore, MP';
+  });
+  document.querySelectorAll('[data-provider-greeting]').forEach((el) => {
+    el.textContent = `${greeting}, ${firstName}`;
+  });
+}
+
+function initProviderContextBar() {
+  updateProviderContextBar();
+  window.addEventListener('agroLocationChanged', updateProviderContextBar);
+}
+
+async function refreshProviderLocation() {
+  const buttons = document.querySelectorAll('.provider-context-bar button');
+  buttons.forEach((button) => {
+    button.disabled = true;
+    button.textContent = '📍 Detecting...';
+  });
+
+  try {
+    await AgroLocation.detectGPS();
+    updateProviderContextBar();
+    showToast('Live provider location updated.', 'success');
+  } catch (error) {
+    showToast('Please allow location access to detect your live location.', 'warning');
+  } finally {
+    buttons.forEach((button) => {
+      button.disabled = false;
+      button.textContent = '🔄 Refresh GPS';
+    });
+  }
+}
+
+function updateFarmerContextBar() {
+  const location = typeof AgroLocation !== 'undefined'
+    ? AgroLocation.getCurrentLocation()
+    : { name: 'Indore, MP' };
+  document.querySelectorAll('[data-farmer-location]').forEach((el) => {
+    el.textContent = location.name || 'Indore, MP';
+  });
+}
+
+function initFarmerContextBar() {
+  updateFarmerContextBar();
+  window.addEventListener('agroLocationChanged', updateFarmerContextBar);
+}
+
+async function refreshFarmerLocation() {
+  const buttons = document.querySelectorAll('.farmer-context-bar button');
+  buttons.forEach((button) => {
+    button.disabled = true;
+    button.textContent = '📍 Detecting...';
+  });
+
+  try {
+    await AgroLocation.detectGPS();
+    updateFarmerContextBar();
+    showToast('Live location updated.', 'success');
+  } catch (error) {
+    showToast('Please allow location access to detect your live location.', 'warning');
+  } finally {
+    buttons.forEach((button) => {
+      button.disabled = false;
+      button.textContent = '🔄 Refresh GPS';
+    });
+  }
 }
 
 // Close mobile menu when clicking outside

@@ -144,38 +144,6 @@
 
     .error-msg.show { display: flex; }
 
-    .demo-box {
-      margin-top: 14px;
-      padding: 12px;
-      background: #f0fdf4;
-      border: 1.5px dashed #86efac;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      color: #166534;
-    }
-
-    .demo-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    .demo-pill {
-      background: white;
-      border: 1px solid #86efac;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.75rem;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-
-    .demo-pill:hover {
-      background: #dcfce7;
-      border-color: #22c55e;
-    }
   </style>
 </head>
 <body>
@@ -205,7 +173,7 @@
         <label class="form-label" data-i18n="auth.username_label">Email / Username / Phone</label>
         <div class="input-with-icon">
           <span class="icon">👤</span>
-          <input type="text" id="username" class="form-input" placeholder="farmer@agrotech.com or 8127059423" data-i18n-placeholder="auth.username_label" autocomplete="username">
+          <input type="text" id="username" class="form-input" placeholder="Enter email, username, or phone" data-i18n-placeholder="auth.username_label" autocomplete="username">
         </div>
       </div>
 
@@ -221,22 +189,6 @@
       <button class="btn btn-primary btn-full btn-lg" onclick="handleLogin()" style="margin-top:4px" id="loginBtn">
         <span data-i18n="auth.login_btn">Login →</span>
       </button>
-
-      <!-- Quick Demo Access for 3 Roles -->
-      <div class="demo-box">
-        <strong>💡 Quick Test Accounts (Click to autofill):</strong>
-        <div class="demo-pills">
-          <button type="button" class="demo-pill" onclick="fillDemo('farmer@agrotech.com','farmer123')">
-            🌾 Farmer Demo
-          </button>
-          <button type="button" class="demo-pill" onclick="fillDemo('provider@agrotech.com','provider123')">
-            🚜 Provider Demo
-          </button>
-          <button type="button" class="demo-pill" onclick="fillDemo('admin@agrotech.com','admin123')">
-            🛡️ Admin Demo
-          </button>
-        </div>
-      </div>
 
       <div class="divider" data-i18n="auth.have_account">or</div>
 
@@ -262,21 +214,7 @@
         holder.innerHTML = AgroI18n.renderLanguageToggle();
       }
 
-      // Pre-fill role demo if parameter passed
-      const urlParams = new URLSearchParams(window.location.search);
-      const roleParam = urlParams.get('role');
-      if (roleParam === 'provider') {
-        fillDemo('provider@agrotech.com', 'provider123');
-      } else if (roleParam === 'farmer') {
-        fillDemo('farmer@agrotech.com', 'farmer123');
-      }
     });
-
-    function fillDemo(u, p) {
-      document.getElementById('username').value = u;
-      document.getElementById('password').value = p;
-      showToast('Demo credentials filled! Click Login →', 'info');
-    }
 
     async function handleLogin() {
       const username = document.getElementById('username').value.trim();

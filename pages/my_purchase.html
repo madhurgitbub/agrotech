@@ -135,6 +135,11 @@
 
   <nav class="navbar" id="navbar"></nav>
 
+  <div class="farmer-context-bar">
+    <span class="farmer-live-location">📍 LIVE LOCATION: <strong data-farmer-location>Indore, MP</strong></span>
+    <button type="button" onclick="refreshFarmerLocation()">🔄 Refresh GPS</button>
+  </div>
+
   <!-- Hero Header for Farmer Requests -->
   <div class="page-header">
     <div class="farmer-dash-inner">
@@ -211,6 +216,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       if (!requireRole('farmer')) return;
       renderNavbar('purchases');
+      initFarmerContextBar();
       loadRequests();
     });
 
@@ -277,6 +283,7 @@
       list.innerHTML = requests.map(p => {
         const isAccepted = p.status === 'accepted' || p.status === 'confirmed';
         const isCompleted = p.status === 'completed';
+        const isPaymentPending = !['paid', 'success', 'completed'].includes((p.payment_status || 'pending').toLowerCase());
 
         return `
           <div class="purchase-card animate-fade-up">
@@ -304,6 +311,12 @@
                 </button>
               ` : ''}
 
+              ${isPaymentPending && !['rejected', 'cancelled'].includes(p.status) ? `
+                <button class="payment-confirm-btn" onclick="confirmPayment('${p.request_id || p.id}')">
+                  💳 ${isHi ? 'भुगतान की पुष्टि करें' : 'Confirm Payment'}
+                </button>
+              ` : `<span class="payment-status-label">💳 ${(p.payment_status || 'pending').toUpperCase()}</span>`}
+
               ${isCompleted ? `
                 <span style="font-size:0.82rem;color:#15803d;font-weight:700;display:flex;align-items:center;gap:4px">
                   ✨ ${isHi ? 'सफलतापूर्वक पूर्ण' : 'Job Finalized'}
@@ -313,6 +326,17 @@
           </div>
         `;
       }).join('');
+    }
+
+    async function confirmPayment(id) {
+      if (!window.confirm('Confirm that this service payment has been completed?')) return;
+      try {
+        await apiUpdatePaymentStatus(id, 'paid');
+        showToast('Payment confirmed. Provider notified ✅', 'success');
+        await loadRequests();
+      } catch (error) {
+        showToast(error.message, 'error');
+      }
     }
   </script>
 </body>

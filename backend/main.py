@@ -409,6 +409,9 @@ class ServiceRequestIn(BaseModel):
 class RequestStatusUpdateIn(BaseModel):
     status: str
 
+class PaymentStatusUpdateIn(BaseModel):
+    status: str = 'paid'
+
 class ComplaintIn(BaseModel):
     subject: str
     description: str
@@ -1650,6 +1653,47 @@ def update_request_status(
                 detail=f'Failed to update request status: {exc}'
             )
 
+    return service_request_to_dict(request)
+
+@app.put('/api/requests/{request_id}/payment-status')
+def update_payment_status(
+    request_id: str,
+    payload: PaymentStatusUpdateIn,
+    user=Depends(current_user),
+    db: Session = Depends(get_db),
+):
+    new_status = payload.status.lower().strip()
+    if new_status not in {'paid', 'pending'}:
+        raise HTTPException(400, 'Payment status must be paid or pending.')
+
+    request = db.query(ServiceRequest).filter(ServiceRequest.request_id == request_id).first()
+    if not request and request_id.isdigit():
+        request = db.get(ServiceRequest, int(request_id))
+    if not request:
+        raise HTTPException(404, 'Service request not found.')
+
+    user_id = uuid.UUID(user['id'])
+    user_role = user.get('role', '').lower()
+    if user_role == 'farmer' and request.farmer_id != user_id:
+        raise HTTPException(403, 'Permission denied.')
+    if user_role in {'provider', 'seller'} and request.provider_id != user_id:
+        raise HTTPException(403, 'Permission denied.')
+    if user_role not in {'farmer', 'provider', 'seller', 'admin'}:
+        raise HTTPException(403, 'Permission denied.')
+
+    request.payment_status = new_status
+    recipient_id = request.provider_id if user_role == 'farmer' else request.farmer_id
+    recipient_role = 'provider' if user_role == 'farmer' else 'farmer'
+    if recipient_id:
+        db.add(Alert(
+            user_id=recipient_id,
+            audience=recipient_role,
+            type='status',
+            title='Payment Confirmed ✅',
+            message=f'Payment for "{request.service_name}" was marked as {new_status.upper()} by the {user_role}.',
+        ))
+    db.commit()
+    db.refresh(request)
     return service_request_to_dict(request)
 
 @app.put('/api/admin/requests/{request_id}/status')

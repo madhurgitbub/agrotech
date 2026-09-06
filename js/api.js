@@ -776,6 +776,13 @@ async function apiUpdateRequestStatus(id, status) {
   });
 }
 
+async function apiUpdatePaymentStatus(id, status = 'paid') {
+  return apiRequest(`/requests/${encodeURIComponent(id)}/payment-status`, {
+    method: 'PUT',
+    body: JSON.stringify({ status })
+  });
+}
+
 // Alerts API Methods
 async function apiGetAlerts() {
   const data = await apiRequest('/alerts');

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alerts – AgroTECH</title>
   <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/farmer-pages.css">
   <style>
     .notif-layout {
       max-width: 760px;
@@ -100,6 +101,11 @@
 <body>
   <nav class="navbar" id="navbar"></nav>
 
+  <div class="farmer-context-bar">
+    <span class="farmer-live-location">📍 LIVE LOCATION: <strong data-farmer-location>Indore, MP</strong></span>
+    <button type="button" onclick="refreshFarmerLocation()">🔄 Refresh GPS</button>
+  </div>
+
   <!-- Hero Header -->
   <div class="page-header">
     <div class="farmer-dash-inner">
@@ -158,6 +164,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       if (!requireRole('farmer')) return;
       renderNavbar('notif');
+      initFarmerContextBar();
       loadAlerts();
     });
 

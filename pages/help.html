@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Help & Support – AgroTECH</title>
   <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/farmer-pages.css">
   <style>
     .help-layout {
       max-width: 1000px;
@@ -104,6 +105,11 @@
 <body>
 
   <nav class="navbar" id="navbar"></nav>
+
+  <div class="farmer-context-bar">
+    <span class="farmer-live-location">📍 LIVE LOCATION: <strong data-farmer-location>Indore, MP</strong></span>
+    <button type="button" onclick="refreshFarmerLocation()">🔄 Refresh GPS</button>
+  </div>
 
   <!-- Hero Header -->
   <div class="page-header">
@@ -243,6 +249,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       if (!requireRole('farmer')) return;
       renderNavbar('help');
+      initFarmerContextBar();
       const user = AgroData.getUser();
       document.getElementById('supportName').value = user.name || '';
     });

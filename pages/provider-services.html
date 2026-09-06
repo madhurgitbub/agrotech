@@ -69,6 +69,8 @@
 
     .service-list-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 
+    .service-list-top > div:first-child { min-width: 0; flex: 1 1 auto; }
+
     .service-list-name {
       font-family: 'Sora', sans-serif;
       font-size: 1.05rem;
@@ -85,6 +87,7 @@
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      overflow-wrap: anywhere;
     }
 
     .service-list-price {
@@ -93,6 +96,7 @@
       font-weight: 800;
       color: var(--green-700);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .service-list-meta {
@@ -159,6 +163,19 @@
     }
 
     @media(max-width:600px) { .stats-bar { grid-template-columns: 1fr; } }
+
+    @media(max-width:680px) {
+      .services-layout { padding-inline: .85rem; }
+      .service-list-card { display: block; }
+      .service-list-img { width: 100%; height: 120px; min-height: 120px; }
+      .service-list-body { padding: 1rem; }
+      .service-list-top { flex-wrap: wrap; }
+      .service-list-top > div:first-child { flex-basis: 100%; }
+      .service-list-top > div:last-child { width: 100%; text-align: left !important; }
+      .service-list-meta { align-items: flex-start; }
+      .service-list-tags { min-width: 0; }
+      .service-actions { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+    }
 
     .stat-mini {
       background: white;
@@ -397,7 +414,7 @@
           <div class="service-list-card animate-fade-up" id="scard-${s.id}">
             <div class="service-list-img">
               ${imgSrc
-                ? `<img src="${imgSrc}" alt="${s.name}" onerror="this.parentElement.innerHTML='${getCategoryIcon(s.category)}'"`
+                ? `<img src="${imgSrc}" alt="${s.name}" onerror="this.parentElement.innerHTML='${getCategoryIcon(s.category)}'">`
                 : getCategoryIcon(s.category)
               }
             </div>
@@ -405,6 +422,7 @@
               <div class="service-list-top">
                 <div>
                   <div class="service-list-name">${s.name}</div>
+                  <div class="provider-service-code">Service ID: ${s.service_code || `SRV-${String(s.id).padStart(6, '0')}`}</div>
                   <div class="service-list-desc">${s.description}</div>
                 </div>
                 <div style="text-align:right;flex-shrink:0">
