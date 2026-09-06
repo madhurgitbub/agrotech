@@ -4,7 +4,7 @@
  * Supports Farmer, Provider, and Admin roles.
  */
 
-const DEFAULT_API_BASE = 'https://agrotech-mits-1.onrender.com';
+const DEFAULT_API_BASE = 'http://127.0.0.1:8000/api';
 
 function getApiBase() {
   const saved = localStorage.getItem('agro_api_base');
