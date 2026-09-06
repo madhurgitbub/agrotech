@@ -480,7 +480,9 @@ def send_registration_otp_email(email: str, name: str, otp: str) -> bool:
             f"This code will expire in {OTP_EXPIRE_MINUTES} minutes.\n\n"
             "If you did not request this, please disregard this email."
         )
-        if SMTP_USE_SSL:
+        use_ssl = SMTP_USE_SSL or SMTP_PORT == 465
+
+        if use_ssl:
             with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=10) as smtp:
                 if SMTP_USERNAME and SMTP_PASSWORD:
                     smtp.login(SMTP_USERNAME, SMTP_PASSWORD)
